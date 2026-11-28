@@ -360,15 +360,22 @@ export function populateOfficialPrintForm() {
     expClothing;
   setText("#print-exp-total", formatCurrency(baseSum + customSum));
 
-  // Reducible expenses note
+  // Reducible expenses note & total (sums any dollar figures written in #s2-adjustments)
   const reducibleNote = getVal("#s2-adjustments");
+  const amountMatches = reducibleNote
+    ? Array.from(reducibleNote.matchAll(/(?:\$\s*)?(\d+(?:[.,]\d{1,2})?)/g))
+        .map((m) => Number.parseFloat(m[1].replace(",", ".")))
+        .filter((n) => Number.isFinite(n) && n > 0)
+    : [];
+  const reducibleTotal = amountMatches.reduce((acc, n) => acc + n, 0);
+
   setText("#print-red-label-1", reducibleNote || "\u00A0");
   setText("#print-red-label-2", "\u00A0");
   setText("#print-red-label-3", "\u00A0");
-  setText("#print-red-val-1", "");
+  setText("#print-red-val-1", reducibleTotal > 0 ? formatCurrency(reducibleTotal) : "");
   setText("#print-red-val-2", "");
   setText("#print-red-val-3", "");
-  setText("#print-red-total", formatCurrency(0));
+  setText("#print-red-total", formatCurrency(reducibleTotal));
 
   // Step 3: Other Resources
   const skillsList = queryAll("#s3-skills-tbody tr")
@@ -381,18 +388,23 @@ export function populateOfficialPrintForm() {
 
   const materialsList = queryAll("#s3-material-rows .resource-item")
     .filter((row) => queryOne(".res-active", row)?.checked)
-    .map((row) => queryOne(".res-title", row)?.textContent.trim())
+    .map(
+      (row) =>
+        queryOne("strong", row)?.textContent.trim() ||
+        queryOne(".res-title", row)?.textContent.trim()
+    )
+    .filter(Boolean);
+
+  const communityList = queryAll(".net-check:checked")
+    .map((cb) => {
+      const labelText = cb.closest("label")?.textContent?.replace(/\s+/g, " ").trim();
+      return labelText || cb.value?.trim() || "";
+    })
     .filter(Boolean);
 
   setText("#print-step3-individual", [...skillsList, ...materialsList].join(" · "));
   setText("#print-step3-family", getVal("#s3-plan"));
-  setText(
-    "#print-step3-community",
-    queryAll(".net-check:checked")
-      .map((cb) => cb.parentElement?.textContent.trim())
-      .filter(Boolean)
-      .join(", ")
-  );
+  setText("#print-step3-community", communityList.join(", "));
 
   // Step 4: Action Table (6 rows)
   const goalGoal = getVal("#s4-p1-goal");
