@@ -735,10 +735,22 @@
                                 <h2>Self-Reliance Analysis and Adjustments</h2>
                             </div>
 
-                            <div class="input-group">
-                                <label for="s2-adjustments">Expenses that can be reduced or eliminated</label>
-                                <textarea id="s2-adjustments" rows="3"
-                                    placeholder="List non-essential spending or adjustments to strengthen your monthly balance..."></textarea>
+                            <p class="block-hint">
+                                Specify expenses that can be reduced or eliminated and enter the estimated monthly
+                                savings for each item.
+                            </p>
+                            
+                            <div id="reducible-expenses-list" class="reducible-expenses-list"></div>
+                            
+                            <button type="button" id="btn-add-reducible-expense" class="btn-add-inline">
+                                + Add reducible expense row
+                            </button>
+                            
+                            <textarea id="s2-adjustments" class="sr-only-legacy" rows="2" aria-hidden="true" tabindex="-1"></textarea>
+                            
+                            <div class="total-bar total-reduced mt-16">
+                                <span>ESTIMATED REDUCED EXPENSES</span>
+                                <strong id="s2-total-reduced">$0.00 USD</strong>
                             </div>
 
                             <div class="net-balance-card" id="s2-net-card">
