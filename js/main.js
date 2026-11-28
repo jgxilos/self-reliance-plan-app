@@ -40,6 +40,7 @@ class SelfRelianceApp {
       }
     });
     this.saveTimer = null;
+    this.isPrinting = false;
   }
 
   async init() {
@@ -106,6 +107,43 @@ class SelfRelianceApp {
     );
   }
 
+  getSpecialistContactPhone() {
+    const rawPhone =
+      document.querySelector("#s0-bishop-phone")?.value?.trim() ||
+      document.querySelector("#s0-phone")?.value?.trim() ||
+      "";
+    return rawPhone.replace(/\D/g, "");
+  }
+
+  handleSpecialistCall() {
+    const digits = this.getSpecialistContactPhone();
+    if (!digits) {
+      window.alert("Please enter a phone number in Step 0 (Leader Contact or Mobile Phone) first.");
+      return;
+    }
+    window.location.href = `tel:${digits}`;
+  }
+
+  handleSpecialistMessage() {
+    const digits = this.getSpecialistContactPhone();
+    const specialistName =
+      document.querySelector("#s0-specialist")?.value?.trim() ||
+      document.querySelector("#specialist-name")?.textContent?.trim() ||
+      "Specialist";
+    const memberName = document.querySelector("#s0-fullname")?.value?.trim() || "Member";
+
+    const text = encodeURIComponent(
+      `Hello ${specialistName}, this is ${memberName} following up on my Self-Reliance Plan.`
+    );
+
+    if (!digits) {
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    window.open(`https://wa.me/${digits}?text=${text}`, "_blank", "noopener,noreferrer");
+  }
+
   resetPlan() {
     const confirmed = window.confirm(RESET_CONFIRM_MESSAGE);
     if (!confirmed) return;
@@ -126,6 +164,21 @@ class SelfRelianceApp {
       } else {
         el.value = "";
       }
+    });
+
+    // Uncheck all checkboxes and radios in workspace (including chips, network, and service items without IDs)
+    document
+      .querySelectorAll('#main-workspace input[type="checkbox"], #main-workspace input[type="radio"]')
+      .forEach((box) => {
+        box.checked = false;
+      });
+
+    // Reset Step 3 material resource values
+    document.querySelectorAll("#s3-material-rows .resource-item").forEach((row) => {
+      const activeBox = row.querySelector(".res-active");
+      const valInput = row.querySelector(".res-val");
+      if (activeBox) activeBox.checked = false;
+      if (valInput) valInput.value = "0";
     });
 
     const householdTbody = document.querySelector("#s0-household-tbody");
@@ -279,6 +332,14 @@ class SelfRelianceApp {
       this.wizard.cycleTip();
     });
 
+    document.querySelector("#btn-call-specialist")?.addEventListener("click", () => {
+      this.handleSpecialistCall();
+    });
+
+    document.querySelector("#btn-msg-specialist")?.addEventListener("click", () => {
+      this.handleSpecialistMessage();
+    });
+
     document.querySelector("#btn-reset-plan")?.addEventListener("click", () => {
       this.resetPlan();
     });
@@ -295,16 +356,28 @@ class SelfRelianceApp {
   }
 
   bindPrintEvents() {
-    const triggerOfficialPrint = (event) => {
-      if (event) event.preventDefault();
+    const preparePrintView = () => {
       this.syncAllViews();
       populateOfficialPrintForm();
+    };
+
+    const triggerOfficialPrint = (event) => {
+      if (event) event.preventDefault();
+      if (this.isPrinting) return;
+      this.isPrinting = true;
+      preparePrintView();
       window.print();
+      window.setTimeout(() => {
+        this.isPrinting = false;
+      }, 250);
     };
 
     window.addEventListener("beforeprint", () => {
-      this.syncAllViews();
-      populateOfficialPrintForm();
+      preparePrintView();
+    });
+
+    window.addEventListener("afterprint", () => {
+      this.isPrinting = false;
     });
 
     document.querySelector("#btn-print-view")?.addEventListener("click", triggerOfficialPrint);
@@ -320,6 +393,28 @@ class SelfRelianceApp {
       if (el.closest("#official-print-document")) return;
       fields[el.id] = el.type === "checkbox" ? el.checked : el.value;
     });
+
+    const immediateNeeds = Array.from(document.querySelectorAll(".imm-chip:checked")).map(
+      (cb) => cb.value
+    );
+    const longTermNeeds = Array.from(document.querySelectorAll(".lt-chip:checked")).map(
+      (cb) => cb.value
+    );
+
+    const materialResources = Array.from(document.querySelectorAll("#s3-material-rows .resource-item")).map(
+      (row) => ({
+        active: Boolean(row.querySelector(".res-active")?.checked),
+        value: row.querySelector(".res-val")?.value ?? "0"
+      })
+    );
+
+    const supportNetwork = Array.from(document.querySelectorAll(".net-check:checked")).map(
+      (cb) => cb.value
+    );
+
+    const serviceIdeas = Array.from(document.querySelectorAll(".srv-check:checked")).map(
+      (cb) => cb.value
+    );
 
     const householdRows = Array.from(document.querySelectorAll("#s0-household-tbody tr")).map((tr) => ({
       name: tr.querySelector(".hh-name")?.value ?? "",
@@ -350,6 +445,11 @@ class SelfRelianceApp {
       currentStep: this.wizard.currentStep,
       finalized: this.wizard.finalized,
       fields,
+      immediateNeeds,
+      longTermNeeds,
+      materialResources,
+      supportNetwork,
+      serviceIdeas,
       householdRows,
       customExpenses,
       skills,
@@ -397,6 +497,18 @@ class SelfRelianceApp {
       }
     }
 
+    if (Array.isArray(state.materialResources)) {
+      const rows = document.querySelectorAll("#s3-material-rows .resource-item");
+      state.materialResources.forEach((item, idx) => {
+        const row = rows[idx];
+        if (!row) return;
+        const activeBox = row.querySelector(".res-active");
+        const valInput = row.querySelector(".res-val");
+        if (activeBox) activeBox.checked = Boolean(item.active);
+        if (valInput) valInput.value = item.value ?? "0";
+      });
+    }
+
     if (Array.isArray(state.skills) && state.skills.length > 0) {
       const tbody = document.querySelector("#s3-skills-tbody");
       if (tbody) {
@@ -435,6 +547,34 @@ class SelfRelianceApp {
         } else {
           el.value = value ?? "";
         }
+      });
+    }
+
+    if (Array.isArray(state.immediateNeeds)) {
+      const selected = new Set(state.immediateNeeds);
+      document.querySelectorAll(".imm-chip").forEach((cb) => {
+        cb.checked = selected.has(cb.value);
+      });
+    }
+
+    if (Array.isArray(state.longTermNeeds)) {
+      const selected = new Set(state.longTermNeeds);
+      document.querySelectorAll(".lt-chip").forEach((cb) => {
+        cb.checked = selected.has(cb.value);
+      });
+    }
+
+    if (Array.isArray(state.supportNetwork)) {
+      const selected = new Set(state.supportNetwork);
+      document.querySelectorAll(".net-check").forEach((cb) => {
+        cb.checked = selected.has(cb.value);
+      });
+    }
+
+    if (Array.isArray(state.serviceIdeas)) {
+      const selected = new Set(state.serviceIdeas);
+      document.querySelectorAll(".srv-check").forEach((cb) => {
+        cb.checked = selected.has(cb.value);
       });
     }
 
