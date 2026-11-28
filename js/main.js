@@ -11,11 +11,13 @@ import {
   renderContextHeaders,
   renderNeedsSummary,
   renderBudgetSummary,
+  renderReducibleExpensesTotal,
   renderResourcesSummary,
   renderStepResourceCatalog,
   renderExecutiveSummary,
   createHouseholdRowElement,
   createCustomExpenseRowElement,
+  createReducibleExpenseRowElement,
   createSkillRowElement,
   createActionRowElement,
   populateOfficialPrintForm
@@ -59,6 +61,7 @@ class SelfRelianceApp {
       }
     }
 
+    this.ensureInitialReducibleRow();
     this.syncAllViews();
 
     const initialStep = Number.isInteger(savedState?.currentStep) ? savedState.currentStep : 0;
@@ -68,6 +71,13 @@ class SelfRelianceApp {
       this.loadExternalTips(),
       this.loadResourceCatalog()
     ]);
+  }
+
+  ensureInitialReducibleRow() {
+    const container = document.querySelector("#reducible-expenses-list");
+    if (container && container.children.length === 0) {
+      container.appendChild(createReducibleExpenseRowElement());
+    }
   }
 
   async loadExternalTips() {
@@ -166,14 +176,12 @@ class SelfRelianceApp {
       }
     });
 
-    // Uncheck all checkboxes and radios in workspace (including chips, network, and service items without IDs)
     document
       .querySelectorAll('#main-workspace input[type="checkbox"], #main-workspace input[type="radio"]')
       .forEach((box) => {
         box.checked = false;
       });
 
-    // Reset Step 3 material resource values
     document.querySelectorAll("#s3-material-rows .resource-item").forEach((row) => {
       const activeBox = row.querySelector(".res-active");
       const valInput = row.querySelector(".res-val");
@@ -190,6 +198,12 @@ class SelfRelianceApp {
     const customExpensesList = document.querySelector("#custom-expenses-list");
     if (customExpensesList) {
       customExpensesList.innerHTML = "";
+    }
+
+    const reducibleExpensesList = document.querySelector("#reducible-expenses-list");
+    if (reducibleExpensesList) {
+      reducibleExpensesList.innerHTML = "";
+      reducibleExpensesList.appendChild(createReducibleExpenseRowElement());
     }
 
     const skillsTbody = document.querySelector("#s3-skills-tbody");
@@ -276,6 +290,15 @@ class SelfRelianceApp {
       }
     });
 
+    document.querySelector("#btn-add-reducible-expense")?.addEventListener("click", () => {
+      const container = document.querySelector("#reducible-expenses-list");
+      if (container) {
+        container.appendChild(createReducibleExpenseRowElement());
+        this.syncAllViews();
+        this.scheduleAutosave();
+      }
+    });
+
     document.querySelector("#btn-add-skill")?.addEventListener("click", () => {
       const tbody = document.querySelector("#s3-skills-tbody");
       if (tbody) {
@@ -298,11 +321,16 @@ class SelfRelianceApp {
       const delBtn = event.target.closest(".btn-row-del");
       if (!delBtn) return;
 
-      const row = delBtn.closest("tr, .custom-exp-row");
+      const row = delBtn.closest("tr, .custom-exp-row, .red-exp-row");
       const parent = row?.parentElement;
       if (!row || !parent) return;
 
-      if (parent.tagName === "TBODY" && parent.children.length <= 1) {
+      if (parent.id === "reducible-expenses-list" && parent.children.length <= 1) {
+        row.querySelectorAll("input").forEach((field) => {
+          if (field.type === "number") field.value = "0";
+          else field.value = "";
+        });
+      } else if (parent.tagName === "TBODY" && parent.children.length <= 1) {
         row.querySelectorAll("input, select").forEach((field) => {
           if (field.type === "number") field.value = "0";
           else if (field.tagName === "SELECT") field.selectedIndex = 0;
@@ -428,6 +456,11 @@ class SelfRelianceApp {
       amount: row.querySelector(".custom-exp-amount")?.value ?? "0"
     }));
 
+    const reducibleExpenses = Array.from(document.querySelectorAll(".red-exp-row")).map((row) => ({
+      label: row.querySelector(".red-exp-label")?.value ?? "",
+      amount: row.querySelector(".red-exp-amount")?.value ?? "0"
+    }));
+
     const skills = Array.from(document.querySelectorAll("#s3-skills-tbody tr")).map((tr) => ({
       name: tr.querySelector(".skill-name")?.value ?? "",
       avail: tr.querySelector(".skill-avail")?.value ?? "",
@@ -452,6 +485,7 @@ class SelfRelianceApp {
       serviceIdeas,
       householdRows,
       customExpenses,
+      reducibleExpenses,
       skills,
       actions,
       meta: {
@@ -492,6 +526,19 @@ class SelfRelianceApp {
           const row = createCustomExpenseRowElement();
           row.querySelector(".custom-exp-label").value = item.label ?? "";
           row.querySelector(".custom-exp-amount").value = item.amount ?? "0";
+          container.appendChild(row);
+        });
+      }
+    }
+
+    if (Array.isArray(state.reducibleExpenses) && state.reducibleExpenses.length > 0) {
+      const container = document.querySelector("#reducible-expenses-list");
+      if (container) {
+        container.innerHTML = "";
+        state.reducibleExpenses.forEach((item) => {
+          const row = createReducibleExpenseRowElement();
+          row.querySelector(".red-exp-label").value = item.label ?? "";
+          row.querySelector(".red-exp-amount").value = item.amount ?? "0";
           container.appendChild(row);
         });
       }
@@ -638,6 +685,15 @@ class SelfRelianceApp {
       expenseAmounts: [...baseExpenseAmounts, ...customExpenseAmounts]
     });
     renderBudgetSummary(budgetSummary);
+
+    const reducibleSum = Array.from(document.querySelectorAll(".red-exp-amount")).reduce(
+      (acc, inp) => {
+        const val = Number.parseFloat(inp.value);
+        return acc + (Number.isFinite(val) && val > 0 ? val : 0);
+      },
+      0
+    );
+    renderReducibleExpensesTotal(reducibleSum);
 
     const materialItems = Array.from(document.querySelectorAll("#s3-material-rows .resource-item")).map(
       (row) => ({

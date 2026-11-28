@@ -1429,3 +1429,35 @@ body {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   Reducible Expenses Rows (Step 2 - Block 3)
+   ========================================================================== */
+.reducible-expenses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.red-exp-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 36px;
+    gap: 8px;
+    align-items: center;
+}
+
+@media (max-width: 600px) {
+    .red-exp-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.total-reduced {
+    background-color: var(--petrol-soft);
+    color: var(--petrol-dark);
+}
+
+.sr-only-legacy {
+    display: none;
+}

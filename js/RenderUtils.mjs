@@ -86,6 +86,14 @@ export function renderBudgetSummary(budget = {}) {
 }
 
 /**
+ * Renders Step 2 reducible expenses total.
+ */
+export function renderReducibleExpensesTotal(totalAmount = 0) {
+  const safe = Number.isFinite(Number(totalAmount)) && Number(totalAmount) > 0 ? Number(totalAmount) : 0;
+  setText("#s2-total-reduced", `${formatCurrency(safe)} USD`);
+}
+
+/**
  * Renders Step 3 resource summary lines.
  */
 export function renderResourcesSummary(summary = {}) {
@@ -226,6 +234,23 @@ export function createCustomExpenseRowElement() {
 }
 
 /**
+ * Creates a reducible/eliminable expense row element (Step 2 - Block 3).
+ */
+export function createReducibleExpenseRowElement() {
+  const row = document.createElement("div");
+  row.className = "red-exp-row";
+  row.innerHTML = `
+    <input type="text" class="cell-input red-exp-label" placeholder="Expense to reduce or eliminate (e.g., Streaming, dining out)" />
+    <div class="currency-input">
+      <span>$</span>
+      <input type="number" step="0.01" min="0" class="red-exp-amount" value="0" />
+    </div>
+    <button type="button" class="btn-row-del" title="Remove reducible expense">✕</button>
+  `;
+  return row;
+}
+
+/**
  * Creates a table row element for skills/trades (Step 3).
  */
 export function createSkillRowElement() {
@@ -360,21 +385,42 @@ export function populateOfficialPrintForm() {
     expClothing;
   setText("#print-exp-total", formatCurrency(baseSum + customSum));
 
-  // Reducible expenses note & total (sums any dollar figures written in #s2-adjustments)
-  const reducibleNote = getVal("#s2-adjustments");
-  const amountMatches = reducibleNote
-    ? Array.from(reducibleNote.matchAll(/(?:\$\s*)?(\d+(?:[.,]\d{1,2})?)/g))
-        .map((m) => Number.parseFloat(m[1].replace(",", ".")))
-        .filter((n) => Number.isFinite(n) && n > 0)
-    : [];
-  const reducibleTotal = amountMatches.reduce((acc, n) => acc + n, 0);
+  // Reducible expenses rows -> up to 3 lines + total
+  const redRows = queryAll(".red-exp-row");
+  let reducibleTotal = 0;
 
-  setText("#print-red-label-1", reducibleNote || "\u00A0");
-  setText("#print-red-label-2", "\u00A0");
-  setText("#print-red-label-3", "\u00A0");
-  setText("#print-red-val-1", reducibleTotal > 0 ? formatCurrency(reducibleTotal) : "");
-  setText("#print-red-val-2", "");
-  setText("#print-red-val-3", "");
+  for (let i = 0; i < 3; i += 1) {
+    const row = redRows[i];
+    const lblEl = queryOne(`#print-red-label-${i + 1}`);
+    const valEl = queryOne(`#print-red-val-${i + 1}`);
+
+    if (row) {
+      const lbl = queryOne(".red-exp-label", row)?.value.trim() || "\u00A0";
+      const amt = Number.parseFloat(queryOne(".red-exp-amount", row)?.value) || 0;
+      const safeAmt = amt > 0 ? amt : 0;
+      reducibleTotal += safeAmt;
+      if (lblEl) lblEl.textContent = lbl;
+      if (valEl) valEl.textContent = safeAmt > 0 ? formatCurrency(safeAmt) : "";
+    } else {
+      if (lblEl) lblEl.textContent = "\u00A0";
+      if (valEl) valEl.textContent = "";
+    }
+  }
+
+  // Also include any extra rows beyond the first 3 in total
+  for (let i = 3; i < redRows.length; i += 1) {
+    const amt = Number.parseFloat(queryOne(".red-exp-amount", redRows[i])?.value) || 0;
+    if (amt > 0) reducibleTotal += amt;
+  }
+
+  // Fallback if legacy textarea #s2-adjustments has text and there are no structured rows
+  if (redRows.length === 0) {
+    const reducibleNote = getVal("#s2-adjustments");
+    if (reducibleNote) {
+      setText("#print-red-label-1", reducibleNote);
+    }
+  }
+
   setText("#print-red-total", formatCurrency(reducibleTotal));
 
   // Step 3: Other Resources
