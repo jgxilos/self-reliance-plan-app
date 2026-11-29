@@ -207,11 +207,11 @@ export function renderExecutiveSummary(execData = {}) {
 export function createHouseholdRowElement() {
   const tr = document.createElement("tr");
   tr.innerHTML = `
-    <td><input type="text" class="cell-input hh-name" placeholder="Member name" /></td>
-    <td><input type="text" class="cell-input hh-rel" placeholder="Spouse / Child" /></td>
-    <td><input type="number" class="cell-input hh-age" min="0" max="120" placeholder="0" /></td>
-    <td><input type="text" class="cell-input hh-occ" placeholder="Job or school grade" /></td>
-    <td class="th-center"><button type="button" class="btn-row-del" title="Remove row">✕</button></td>
+    <td><input type="text" class="cell-input hh-name" aria-label="Household member name" placeholder="Member name" /></td>
+    <td><input type="text" class="cell-input hh-rel" aria-label="Relationship to primary member" placeholder="Spouse / Child" /></td>
+    <td><input type="number" class="cell-input hh-age" aria-label="Household member age" min="0" max="120" placeholder="0" /></td>
+    <td><input type="text" class="cell-input hh-occ" aria-label="Occupation or school grade" placeholder="Job or school grade" /></td>
+    <td class="th-center"><button type="button" class="btn-row-del" title="Remove row" aria-label="Remove household row">✕</button></td>
   `;
   return tr;
 }
@@ -223,12 +223,12 @@ export function createCustomExpenseRowElement() {
   const row = document.createElement("div");
   row.className = "custom-exp-row";
   row.innerHTML = `
-    <input type="text" class="cell-input custom-exp-label" placeholder="Additional monthly expense description" />
+    <input type="text" class="cell-input custom-exp-label" aria-label="Additional monthly expense description" placeholder="Additional monthly expense description" />
     <div class="currency-input">
       <span>$</span>
-      <input type="number" step="0.01" min="0" class="custom-exp-amount" value="0" />
+      <input type="number" step="0.01" min="0" class="custom-exp-amount" aria-label="Additional monthly expense amount in USD" value="0" />
     </div>
-    <button type="button" class="btn-row-del" title="Remove expense">✕</button>
+    <button type="button" class="btn-row-del" title="Remove expense" aria-label="Remove expense row">✕</button>
   `;
   return row;
 }
@@ -240,12 +240,12 @@ export function createReducibleExpenseRowElement() {
   const row = document.createElement("div");
   row.className = "red-exp-row";
   row.innerHTML = `
-    <input type="text" class="cell-input red-exp-label" placeholder="Expense to reduce or eliminate (e.g., Streaming, dining out)" />
+    <input type="text" class="cell-input red-exp-label" aria-label="Expense to reduce or eliminate" placeholder="Expense to reduce or eliminate (e.g., Streaming, dining out)" />
     <div class="currency-input">
       <span>$</span>
-      <input type="number" step="0.01" min="0" class="red-exp-amount" value="0" />
+      <input type="number" step="0.01" min="0" class="red-exp-amount" aria-label="Estimated monthly savings in USD" value="0" />
     </div>
-    <button type="button" class="btn-row-del" title="Remove reducible expense">✕</button>
+    <button type="button" class="btn-row-del" title="Remove reducible expense" aria-label="Remove reducible expense row">✕</button>
   `;
   return row;
 }
@@ -256,10 +256,10 @@ export function createReducibleExpenseRowElement() {
 export function createSkillRowElement() {
   const tr = document.createElement("tr");
   tr.innerHTML = `
-    <td><input type="text" class="cell-input skill-name" placeholder="e.g., Home repairs, tutoring, baking" /></td>
-    <td><input type="text" class="cell-input skill-avail" placeholder="e.g., Weekends (6 hrs/wk)" /></td>
-    <td><input type="number" step="0.01" min="0" class="cell-input skill-pot" value="0" /></td>
-    <td class="th-center"><button type="button" class="btn-row-del" title="Remove row">✕</button></td>
+    <td><input type="text" class="cell-input skill-name" aria-label="Member skill or trade" placeholder="e.g., Home repairs, tutoring, baking" /></td>
+    <td><input type="text" class="cell-input skill-avail" aria-label="Time availability" placeholder="e.g., Weekends (6 hrs/wk)" /></td>
+    <td><input type="number" step="0.01" min="0" class="cell-input skill-pot" aria-label="Monthly earning potential in USD" value="0" /></td>
+    <td class="th-center"><button type="button" class="btn-row-del" title="Remove row" aria-label="Remove skill row">✕</button></td>
   `;
   return tr;
 }
@@ -270,18 +270,18 @@ export function createSkillRowElement() {
 export function createActionRowElement() {
   const tr = document.createElement("tr");
   tr.innerHTML = `
-    <td><input type="text" class="cell-input act-task" placeholder="Specific action step" /></td>
-    <td><input type="text" class="cell-input act-owner" placeholder="Person responsible" /></td>
-    <td><input type="date" class="cell-input act-date" /></td>
+    <td><input type="text" class="cell-input act-task" aria-label="Specific action or task" placeholder="Specific action step" /></td>
+    <td><input type="text" class="cell-input act-owner" aria-label="Person responsible" placeholder="Person responsible" /></td>
+    <td><input type="date" class="cell-input act-date" aria-label="Target date" /></td>
     <td>
-      <select class="cell-input act-status">
+      <select class="cell-input act-status" aria-label="Action status">
         <option value="In Progress">In Progress</option>
         <option value="Pending">Pending</option>
         <option value="Scheduled">Scheduled</option>
         <option value="Completed">Completed</option>
       </select>
     </td>
-    <td class="th-center"><button type="button" class="btn-row-del" title="Remove row">✕</button></td>
+    <td class="th-center"><button type="button" class="btn-row-del" title="Remove row" aria-label="Remove action row">✕</button></td>
   `;
   return tr;
 }
