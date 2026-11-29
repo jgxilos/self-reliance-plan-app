@@ -76,7 +76,7 @@ export function calculateBudgetSummary(params = {}) {
   } else if (netBalance < -0.005) {
     status = "deficit";
     badgeLabel = "Monthly Deficit";
-    description = "Estimated expenses exceed monthly income; review adjustments in Step 3.";
+    description = "Estimated expenses exceed monthly income; review reducible expenses below or resources in Step 3.";
   }
 
   const absFormatted = formatCurrency(Math.abs(netBalance));

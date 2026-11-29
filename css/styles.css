@@ -1461,3 +1461,107 @@ body {
 .sr-only-legacy {
     display: none;
 }
+
+/* ==========================================================================
+   CSS Animations & Advanced Hover/Focus Transitions
+   ========================================================================== */
+@keyframes stepFadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rowPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 139, 44, 0.25);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(74, 139, 44, 0);
+    }
+}
+
+.step-view.active .workspace-card {
+    animation: stepFadeSlideIn 0.28s ease-out both;
+}
+
+.custom-exp-row,
+.red-exp-row,
+.grid-table tbody tr {
+    animation: rowPopIn 0.2s ease-out both;
+}
+
+.autosave-pill {
+    animation: statusPulse 3.2s ease-in-out infinite;
+}
+
+.catalog-card,
+.exec-card,
+.pillar-card,
+.roadmap-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-card:hover,
+.exec-card:hover,
+.pillar-card:hover,
+.roadmap-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--petrol);
+    box-shadow: 0 6px 16px rgba(0, 62, 84, 0.08);
+}
+
+.chip-toggle,
+.service-option,
+.resource-item {
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.chip-toggle:hover,
+.service-option:hover,
+.resource-item:hover {
+    border-color: var(--petrol);
+    background-color: var(--petrol-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .step-view.active .workspace-card,
+    .custom-exp-row,
+    .red-exp-row,
+    .grid-table tbody tr,
+    .autosave-pill {
+        animation: none !important;
+    }
+
+    .catalog-card,
+    .exec-card,
+    .pillar-card,
+    .roadmap-card,
+    .chip-toggle,
+    .service-option,
+    .resource-item {
+        transition: none !important;
+        transform: none !important;
+    }
+}

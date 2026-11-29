@@ -5,6 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SelfReliancePath: Self-Reliance Plan</title>
+    <meta name="description"
+        content="Interactive personal and family Self-Reliance Plan web application to assess household needs, monthly USD budget, skills, community resources, and service commitments." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
@@ -17,7 +19,7 @@
 <body>
     <div class="page-wrapper">
         <!-- Top Header Bar -->
-        <header class="top-bar no-print">
+        <header class="top-bar no-print" id="top-bar">
             <div class="top-bar-inner">
                 <div class="brand-group">
                     <span class="brand-mark" aria-hidden="true"></span>
@@ -265,15 +267,19 @@
                                     <tbody id="s0-household-tbody">
                                         <tr>
                                             <td><input type="text" class="cell-input hh-name"
-                                                    placeholder="Member name" /></td>
+                                                    aria-label="Household member name" placeholder="Member name" /></td>
                                             <td><input type="text" class="cell-input hh-rel"
+                                                    aria-label="Relationship to primary member"
                                                     placeholder="Spouse / Child" /></td>
-                                            <td><input type="number" class="cell-input hh-age" min="0" max="120"
+                                            <td><input type="number" class="cell-input hh-age"
+                                                    aria-label="Household member age" min="0" max="120"
                                                     placeholder="0" /></td>
                                             <td><input type="text" class="cell-input hh-occ"
+                                                    aria-label="Occupation or school grade"
                                                     placeholder="Job or school grade" /></td>
                                             <td class="th-center">
-                                                <button type="button" class="btn-row-del" title="Remove row">✕</button>
+                                                <button type="button" class="btn-row-del" title="Remove row"
+                                                    aria-label="Remove household row">✕</button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -739,15 +745,16 @@
                                 Specify expenses that can be reduced or eliminated and enter the estimated monthly
                                 savings for each item.
                             </p>
-                            
+
                             <div id="reducible-expenses-list" class="reducible-expenses-list"></div>
-                            
+
                             <button type="button" id="btn-add-reducible-expense" class="btn-add-inline">
                                 + Add reducible expense row
                             </button>
-                            
-                            <textarea id="s2-adjustments" class="sr-only-legacy" rows="2" aria-hidden="true" tabindex="-1"></textarea>
-                            
+
+                            <textarea id="s2-adjustments" class="sr-only-legacy" rows="2" aria-hidden="true"
+                                tabindex="-1"></textarea>
+
                             <div class="total-bar total-reduced mt-16">
                                 <span>ESTIMATED REDUCED EXPENSES</span>
                                 <strong id="s2-total-reduced">$0.00 USD</strong>
@@ -826,7 +833,8 @@
                                     </label>
                                     <div class="currency-input sm">
                                         <span>$</span>
-                                        <input type="number" step="0.01" min="0" class="res-val" value="0" />
+                                        <input type="number" step="0.01" min="0" class="res-val"
+                                            aria-label="Food storage and hygiene supplies value in USD" value="0" />
                                     </div>
                                 </div>
 
@@ -840,7 +848,8 @@
                                     </label>
                                     <div class="currency-input sm">
                                         <span>$</span>
-                                        <input type="number" step="0.01" min="0" class="res-val" value="0" />
+                                        <input type="number" step="0.01" min="0" class="res-val"
+                                            aria-label="Reserve fund or available savings value in USD" value="0" />
                                     </div>
                                 </div>
 
@@ -854,7 +863,8 @@
                                     </label>
                                     <div class="currency-input sm">
                                         <span>$</span>
-                                        <input type="number" step="0.01" min="0" class="res-val" value="0" />
+                                        <input type="number" step="0.01" min="0" class="res-val"
+                                            aria-label="Work tools or salable items value in USD" value="0" />
                                     </div>
                                 </div>
                             </div>
@@ -880,13 +890,16 @@
                                     <tbody id="s3-skills-tbody">
                                         <tr>
                                             <td><input type="text" class="cell-input skill-name"
+                                                    aria-label="Member skill or trade"
                                                     placeholder="e.g., Home repairs, tutoring, baking" /></td>
                                             <td><input type="text" class="cell-input skill-avail"
+                                                    aria-label="Time availability"
                                                     placeholder="e.g., Weekends (6 hrs/wk)" /></td>
                                             <td><input type="number" step="0.01" min="0" class="cell-input skill-pot"
-                                                    value="0" /></td>
+                                                    aria-label="Monthly earning potential in USD" value="0" /></td>
                                             <td class="th-center">
-                                                <button type="button" class="btn-row-del" title="Remove row">✕</button>
+                                                <button type="button" class="btn-row-del" title="Remove row"
+                                                    aria-label="Remove skill row">✕</button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -1061,12 +1074,15 @@
                                     <tbody id="s4-actions-tbody">
                                         <tr>
                                             <td><input type="text" class="cell-input act-task"
+                                                    aria-label="Specific action or task"
                                                     placeholder="e.g., Track weekly expenses and set budget" /></td>
                                             <td><input type="text" class="cell-input act-owner"
-                                                    placeholder="Person responsible" /></td>
-                                            <td><input type="date" class="cell-input act-date" /></td>
+                                                    aria-label="Person responsible" placeholder="Person responsible" />
+                                            </td>
+                                            <td><input type="date" class="cell-input act-date"
+                                                    aria-label="Target date" /></td>
                                             <td>
-                                                <select class="cell-input act-status">
+                                                <select class="cell-input act-status" aria-label="Action status">
                                                     <option value="In Progress">In Progress</option>
                                                     <option value="Pending">Pending</option>
                                                     <option value="Scheduled">Scheduled</option>
@@ -1074,7 +1090,8 @@
                                                 </select>
                                             </td>
                                             <td class="th-center">
-                                                <button type="button" class="btn-row-del" title="Remove row">✕</button>
+                                                <button type="button" class="btn-row-del" title="Remove row"
+                                                    aria-label="Remove action row">✕</button>
                                             </td>
                                         </tr>
                                     </tbody>
