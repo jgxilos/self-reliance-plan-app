@@ -46,6 +46,9 @@ class SelfRelianceApp {
       initialStep: 0,
       onStepChange: (stepIndex) => {
         this.hideAllDateBubbles();
+        if (stepIndex === 6) {
+          this.prefillMemberSignatureIfEmpty();
+        }
         this.syncAllViews();
         this.scheduleAutosave({ step: stepIndex });
       }
@@ -75,6 +78,10 @@ class SelfRelianceApp {
 
       this.ensureInitialReducibleRow();
       this.applyDateMinimums();
+      const dobInput = document.querySelector("#s0-dob");
+      if (dobInput && dobInput.value) {
+        this.syncAgeFromDob(dobInput, { checkYearRange: false });
+      }
       this.syncAllViews();
 
       const initialStep = Number.isInteger(savedState?.currentStep) ? savedState.currentStep : 0;
@@ -87,6 +94,74 @@ class SelfRelianceApp {
       this.loadExternalTips(),
       this.loadResourceCatalog()
     ]);
+  }
+
+  prefillMemberSignatureIfEmpty() {
+    const sigInput = document.querySelector("#s6-sig-member");
+    const memberName = (document.querySelector("#s0-fullname")?.value || "").trim();
+    if (sigInput && !sigInput.value.trim() && memberName) {
+      sigInput.value = memberName;
+    }
+  }
+
+  calculateAgeFromDob(dobIso) {
+    if (!dobIso || typeof dobIso !== "string") return null;
+    const parts = dobIso.split("-");
+    if (parts.length !== 3) return null;
+
+    const year = Number.parseInt(parts[0], 10);
+    const month = Number.parseInt(parts[1], 10);
+    const day = Number.parseInt(parts[2], 10);
+
+    if (!Number.isFinite(year) || year < 1000 || year > 9999) return null;
+    if (!Number.isFinite(month) || month < 1 || month > 12) return null;
+    if (!Number.isFinite(day) || day < 1 || day > 31) return null;
+
+    const today = new Date();
+    const currentYear = today.getFullYear();
+
+    if (year < 1900 || year > currentYear) {
+      return { outOfRange: true, year, currentYear, age: null };
+    }
+
+    let age = currentYear - year;
+    const currentMonth = today.getMonth() + 1;
+    const currentDay = today.getDate();
+    if (currentMonth < month || (currentMonth === month && currentDay < day)) {
+      age -= 1;
+    }
+
+    return { outOfRange: false, age: Math.max(0, age) };
+  }
+
+  syncAgeFromDob(dobInput, { checkYearRange = false } = {}) {
+    const ageInput = document.querySelector("#s0-age");
+    const val = (dobInput?.value || "").trim();
+
+    if (!val) {
+      this.hideAllDateBubbles(dobInput);
+      if (ageInput) ageInput.value = "";
+      return;
+    }
+
+    const result = this.calculateAgeFromDob(val);
+    if (!result) return;
+
+    if (result.outOfRange) {
+      if (ageInput) ageInput.value = "";
+      if (checkYearRange) {
+        this.setDateHintMessage(
+          dobInput,
+          `Please enter a realistic birth year between 1900 and ${result.currentYear}.`
+        );
+      }
+      return;
+    }
+
+    this.hideAllDateBubbles(dobInput);
+    if (ageInput) {
+      ageInput.value = String(result.age);
+    }
   }
 
   applyDateMinimums() {
@@ -194,7 +269,7 @@ class SelfRelianceApp {
       return;
     }
 
-    document.querySelectorAll(".act-date, #s5-start").forEach((inp) => {
+    document.querySelectorAll(".act-date, #s5-start, #s0-dob").forEach((inp) => {
       inp.style.borderColor = "";
     });
     this.activeDateInput = null;
@@ -225,6 +300,11 @@ class SelfRelianceApp {
 
   validateFieldInput(target, { checkPastDate = false } = {}) {
     if (!(target instanceof HTMLInputElement)) return;
+
+    if (target.id === "s0-dob") {
+      this.syncAgeFromDob(target, { checkYearRange: checkPastDate });
+      return;
+    }
 
     if (target.type === "number") {
       const numeric = Number.parseFloat(target.value);
@@ -568,8 +648,11 @@ class SelfRelianceApp {
 
   bindInputEvents() {
     document.addEventListener("input", (event) => {
-      this.validateFieldInput(event.target, { checkPastDate: false });
-      this.syncAllViews();
+      const target = event.target;
+      this.validateFieldInput(target, { checkPastDate: false });
+      if (target instanceof HTMLInputElement && (target.type === "checkbox" || target.type === "radio")) {
+        this.syncAllViews();
+      }
       this.scheduleAutosave();
     });
 
@@ -581,6 +664,7 @@ class SelfRelianceApp {
 
     document.addEventListener("focusout", (event) => {
       this.validateFieldInput(event.target, { checkPastDate: true });
+      this.syncAllViews();
     });
 
     window.addEventListener("scroll", () => {
