@@ -1481,7 +1481,7 @@
     <!-- Official 2-Page Self-Reliance Form (Print / PDF View Only) -->
     <section id="official-print-document" aria-hidden="true">
         <!-- PAGE 1 -->
-        <div class="official-page">
+        <div class="official-page official-page-1">
             <header class="official-banner">
                 <div class="official-church-mark">
                     <span class="small-line">THE CHURCH OF</span>
@@ -1490,26 +1490,25 @@
                 </div>
                 <h1 class="official-banner-title">Self-Reliance Plan</h1>
             </header>
-
+    
             <p class="official-intro">
                 Use this form to create your self-reliance plan. Your bishop, branch president, Relief Society
-                president,
-                elders quorum president, or other leaders can help you.
+                president, elders quorum president, or other leaders can assist you.
             </p>
-
+    
             <div class="official-sec-bar">Member Information</div>
             <div class="official-field-label">Name</div>
             <div class="official-line-value" id="print-member-name"></div>
-
-            <div class="official-sec-bar">Step 1: What Needs Do I Have?</div>
+    
+            <div class="official-sec-bar">Step 1: What are my needs?</div>
             <p class="official-sub-note">
                 Immediate needs may include food, clothing, medical or emotional care, or housing. Longer-term needs may
-                include education or better employment. Identify your needs in the space below.
+                include education or improved employment. Identify your needs in the space below.
             </p>
             <div class="official-box-multiline official-box-step1" id="print-step1-needs"></div>
-
-            <div class="official-sec-bar">Step 2: What Income and Expenses Do I Have?</div>
-
+    
+            <div class="official-sec-bar">Step 2: What are my income and expenses?</div>
+    
             <div class="official-group-title">Monthly income</div>
             <table class="official-table">
                 <colgroup>
@@ -1518,15 +1517,15 @@
                 </colgroup>
                 <tbody>
                     <tr>
-                        <td>Income of all family members</td>
+                        <td>Income from all household members</td>
                         <td class="amt-col" id="print-inc-family">$0.00</td>
                     </tr>
                     <tr>
-                        <td>Other financial resources (family, other)</td>
+                        <td>Other financial sources (family, others)</td>
                         <td class="amt-col" id="print-inc-other">$0.00</td>
                     </tr>
                     <tr>
-                        <td>Government assistance (financial, food, housing, etc.)</td>
+                        <td>Government assistance (financial, food, housing, and so forth)</td>
                         <td class="amt-col" id="print-inc-gov">$0.00</td>
                     </tr>
                     <tr class="official-total-row">
@@ -1535,7 +1534,7 @@
                     </tr>
                 </tbody>
             </table>
-
+    
             <div class="official-group-title">Monthly expenses</div>
             <table class="official-table">
                 <colgroup>
@@ -1546,7 +1545,7 @@
                 </colgroup>
                 <tbody>
                     <tr>
-                        <td>Tithes and offerings</td>
+                        <td>Tithes, offerings</td>
                         <td class="amt-col" id="print-exp-tithes">$0.00</td>
                         <td class="mid-divider">Debt payments</td>
                         <td class="amt-col" id="print-exp-debt">$0.00</td>
@@ -1593,7 +1592,7 @@
                     </tr>
                 </tbody>
             </table>
-
+    
             <div class="official-group-title">Expenses that can be reduced or eliminated</div>
             <table class="official-table">
                 <colgroup>
@@ -1619,37 +1618,39 @@
                     </tr>
                 </tbody>
             </table>
-
+    
             <div class="official-footer-note">
-                Note: Data collection and sharing is subject to the Church’s privacy notice, available at
-                privacynotice.churchofjesuschrist.org.
-                <div class="official-footer-meta">
-                    <span>SelfReliancePath — Official Plan Format</span>
-                    <span>© 2018 by Intellectual Reserve, Inc. All rights reserved. 9/18. Self-Reliance Plan. PD60007387
-                        002</span>
+                <div class="official-privacy-line">
+                    Note: The collection and sharing of data is subject to the Church’s data privacy policy, which you
+                    can view at privacynotice.churchofjesuschrist.org.
+                </div>
+                <div class="official-footer-meta official-footer-right">
+                    <span>© 2018 by Intellectual Reserve, Inc. All rights reserved. 9/18. PD60007387 000</span>
                 </div>
             </div>
         </div>
-
+    
         <!-- PAGE 2 -->
-        <div class="official-page">
-            <h2 class="official-cont-title">Self-Reliance Plan (continued)</h2>
+        <div class="official-page official-page-2">
+            <h2 class="official-cont-title">Self-Reliance Plan—continued</h2>
             <div class="official-field-label">Name</div>
             <div class="official-line-value" id="print-member-name-p2"></div>
-
-            <div class="official-sec-bar">Step 3: What Other Resources Do I Have?</div>
+    
+            <div class="official-sec-bar">Step 3: What other resources are available?</div>
             <div class="official-field-label">Individual resources and skills</div>
             <div class="official-box-multiline official-box-step3" id="print-step3-individual"></div>
-
-            <div class="official-field-label">Help and resources from other family members (parents, children, siblings,
+    
+            <div class="official-field-label">Help and resources available from family members (parents, children, siblings,
                 others)</div>
             <div class="official-box-multiline official-box-step3" id="print-step3-family"></div>
-
+    
             <div class="official-field-label">Relevant community resources</div>
             <div class="official-box-multiline official-box-step3" id="print-step3-community"></div>
-
-            <div class="official-sec-bar">Step 4: What Is My Personal or Family Plan to Become More Self-Reliant?</div>
-            <p class="official-sub-note">As part of your plan, consider participating in a self-reliance group.</p>
+    
+            <div class="official-sec-bar">Step 4: What is my personal or family plan to become more self-reliant?</div>
+            <p class="official-sub-note official-step4-rule">
+                As part of your plan, consider participating in a self-reliance group.
+            </p>
             <table class="official-action-table">
                 <colgroup>
                     <col style="width: 44%;" />
@@ -1659,7 +1660,7 @@
                 <thead>
                     <tr>
                         <th>Resources and skills needed to become self-reliant</th>
-                        <th>Steps to take</th>
+                        <th>Steps to be taken</th>
                         <th>By when</th>
                     </tr>
                 </thead>
@@ -1696,17 +1697,16 @@
                     </tr>
                 </tbody>
             </table>
-
-            <div class="official-sec-bar">Step 5: What Work or Service Will I Give in Return for Any Assistance I
-                Receive?
-            </div>
+    
+            <div class="official-sec-bar">Step 5: What work or service will I contribute in return for any assistance I
+                may receive?</div>
             <div class="official-field-label">Ideas to share with the bishop or branch president</div>
             <div class="official-box-multiline official-box-step5" id="print-step5-ideas"></div>
-
-            <div class="official-field-label">After counseling with the bishop or branch president, describe the work or
-                service assignment you will perform</div>
+    
+            <div class="official-field-label">After consulting with the bishop or branch president, describe the work or
+                service assignment you will do</div>
             <div class="official-box-multiline official-box-step5" id="print-step5-assignment"></div>
-
+    
             <div class="official-sec-bar">Commitment</div>
             <table class="official-sign-table">
                 <colgroup>
@@ -1724,11 +1724,10 @@
                     </tr>
                 </tbody>
             </table>
-
+    
             <div class="official-footer-note">
-                <div class="official-footer-meta">
-                    <span>Page 2 of 2</span>
-                    <span>9/18. PD60007387 002</span>
+                <div class="official-footer-meta official-footer-right">
+                    <span>9/18. PD60007387 000</span>
                 </div>
             </div>
         </div>
