@@ -9,7 +9,7 @@
 @media print {
     @page {
         size: letter portrait;
-        margin: 0.36in 0.44in;
+        margin: 0.32in 0.42in;
     }
 
     * {
@@ -24,13 +24,12 @@
         padding: 0 !important;
         width: 100% !important;
         background: #ffffff !important;
-        color: #1f2933 !important;
+        color: #111827 !important;
         font-family: "Open Sans", "Segoe UI", Arial, sans-serif !important;
         font-size: 8.8pt !important;
         line-height: 1.28 !important;
     }
 
-    /* Hide web application shell and controls */
     .page-wrapper,
     .top-bar,
     .sidebar,
@@ -40,7 +39,6 @@
         display: none !important;
     }
 
-    /* Show 2-page official document */
     #official-print-document {
         display: block !important;
         width: 100% !important;
@@ -50,6 +48,8 @@
 
     .official-page {
         width: 100%;
+        height: 10.3in;
+        overflow: hidden;
         page-break-after: always;
         break-after: page;
         display: flex;
@@ -61,9 +61,9 @@
         break-after: auto;
     }
 
-    /* Page 1 Navy Banner */
+    /* Page 1 Header (#003057) */
     .official-banner {
-        background-color: #0b3c5d !important;
+        background-color: #003057 !important;
         color: #ffffff !important;
         padding: 11px 16px;
         display: flex;
@@ -75,102 +75,110 @@
     .official-church-mark {
         text-align: center;
         font-family: Georgia, "Times New Roman", serif;
-        line-height: 1.08;
-        border-right: 1px solid rgba(255, 255, 255, 0.28);
+        line-height: 1.1;
+        border-right: 1px solid rgba(255, 255, 255, 0.32);
         padding-right: 16px;
-        min-width: 128px;
+        min-width: 132px;
     }
 
     .official-church-mark .small-line {
         display: block;
-        font-size: 6.2pt;
+        font-size: 6.4pt;
         letter-spacing: 0.08em;
         text-transform: uppercase;
     }
 
     .official-church-mark .main-line {
         display: block;
-        font-size: 11.5pt;
+        font-size: 12pt;
         letter-spacing: 0.05em;
         font-weight: 600;
         margin: 1px 0;
     }
 
     .official-banner-title {
-        font-size: 15.5pt;
+        font-size: 16pt;
         font-weight: 700;
         margin: 0;
         letter-spacing: -0.01em;
     }
 
     .official-intro {
-        font-size: 8.1pt;
-        color: #2b3640;
-        margin: 2px 0 6px 0;
+        font-size: 8.2pt;
+        color: #1f2937;
+        margin: 2px 0 7px 0;
     }
 
-    /* Petrol-Blue Section Bars (#005A70) */
+    /* Section Bars (#006184) */
     .official-sec-bar {
-        background-color: #005a70 !important;
+        background-color: #006184 !important;
         color: #ffffff !important;
         font-weight: 700;
-        font-size: 8.7pt;
-        padding: 3px 7px;
+        font-size: 8.9pt;
+        padding: 3.5px 8px;
         margin-top: 6px;
         margin-bottom: 3px;
     }
 
     .official-sub-note {
-        font-size: 7.9pt;
-        color: #2b3640;
+        font-size: 8pt;
+        color: #1f2937;
         margin: 2px 0 4px 0;
     }
 
+    .official-step4-rule {
+        padding-bottom: 4px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #64748b;
+    }
+
     .official-field-label {
-        font-size: 7.9pt;
-        color: #334155;
+        font-size: 8pt;
+        color: #1f2937;
         margin-bottom: 1px;
     }
 
+    /* Name field without bottom line */
     .official-line-value {
-        min-height: 16px;
-        border-bottom: 1px solid #94a3b8;
+        min-height: 18px;
+        border-bottom: none !important;
         padding: 1px 4px 2px 4px;
-        font-size: 8.6pt;
+        font-size: 8.8pt;
         font-weight: 600;
-        color: #0f172a;
+        color: #111827;
         margin-bottom: 4px;
     }
 
     .official-box-multiline {
-        border: 1px solid #cbd5e1;
+        border: 1px solid #94a3b8;
         border-radius: 1px;
-        padding: 4px 6px;
-        font-size: 8.2pt;
-        color: #0f172a;
+        padding: 5px 7px;
+        font-size: 8.3pt;
+        color: #111827;
+        background-color: #ffffff !important;
         white-space: pre-wrap;
         margin-bottom: 5px;
     }
 
     .official-box-step1 {
-        min-height: 108px;
+        min-height: 128px;
     }
 
     .official-box-step3 {
-        min-height: 62px;
+        min-height: 60px;
     }
 
     .official-box-step5 {
-        min-height: 58px;
+        min-height: 56px;
     }
 
-    /* Step 2 Tables & Turquoise Total Bars (#0099B8) */
+    /* Step 2 Tables & Total Bars (#01B6D1) */
     .official-group-title {
-        font-size: 8.2pt;
+        font-size: 8.4pt;
         font-weight: 700;
         font-style: italic;
-        color: #1e293b;
-        margin: 4px 0 2px 0;
+        color: #111827;
+        margin: 5px 0 2px 0;
     }
 
     .official-table {
@@ -183,9 +191,10 @@
     .official-table th {
         border-top: 1px solid #cbd5e1;
         border-bottom: 1px solid #cbd5e1;
-        padding: 2.2px 5px;
-        font-size: 8pt;
+        padding: 3.4px 6px;
+        font-size: 8.2pt;
         vertical-align: middle;
+        background-color: #ffffff;
     }
 
     .official-table .amt-col {
@@ -193,7 +202,7 @@
         text-align: right;
         font-variant-numeric: tabular-nums;
         font-weight: 600;
-        color: #0f172a;
+        color: #111827;
     }
 
     .official-table .mid-divider {
@@ -201,35 +210,37 @@
     }
 
     .official-total-row td {
-        border-top: 1px solid #007b94;
-        border-bottom: 1px solid #007b94;
-        padding: 2.8px 6px;
+        border-top: 1px solid #006184;
+        border-bottom: 1px solid #006184;
+        padding: 3.6px 7px;
     }
 
-    .official-total-label {
-        background-color: #0099b8 !important;
+    .official-table td.official-total-label {
+        background-color: #01b6d1 !important;
         color: #ffffff !important;
         font-weight: 700;
         text-align: right;
-        font-size: 8.4pt;
+        font-size: 8.5pt;
     }
 
-    .official-total-val {
+    .official-table td.official-total-val {
         background-color: #ffffff !important;
-        border-left: 1px solid #007b94;
+        border-left: 1px solid #01b6d1;
         text-align: right;
         font-weight: 700;
-        font-size: 8.6pt;
-        color: #0f172a;
+        font-size: 8.7pt;
+        color: #111827;
         font-variant-numeric: tabular-nums;
     }
 
     /* Page 2 Continuation & Action Table */
     .official-cont-title {
-        font-size: 11pt;
+        font-size: 11.5pt;
         font-weight: 700;
-        color: #0f172a;
-        margin: 0 0 3px 0;
+        color: #111827;
+        margin: 0 0 4px 0;
+        padding-bottom: 3px;
+        border-bottom: 1.5px solid #006184;
     }
 
     .official-action-table {
@@ -241,11 +252,12 @@
     }
 
     .official-action-table th {
-        font-size: 7.8pt;
+        font-size: 8pt;
         font-weight: 700;
         font-style: italic;
         text-align: left;
-        padding: 3px 5px;
+        padding: 3.5px 6px;
+        background-color: #ffffff !important;
         border-bottom: 1.5px solid #334155;
         border-right: 1px solid #94a3b8;
     }
@@ -257,8 +269,9 @@
 
     .official-action-table td {
         height: 22px;
-        padding: 2.5px 5px;
-        font-size: 8pt;
+        padding: 2.5px 6px;
+        font-size: 8.1pt;
+        background-color: #ffffff !important;
         border-bottom: 1px solid #94a3b8;
         border-right: 1px solid #94a3b8;
         vertical-align: middle;
@@ -273,9 +286,10 @@
 
     .official-sign-table td {
         height: 22px;
-        padding: 2.5px 5px;
-        font-size: 8pt;
-        color: #334155;
+        padding: 2.5px 6px;
+        font-size: 8.1pt;
+        color: #1f2937;
+        background-color: #ffffff !important;
         border-bottom: 1px solid #94a3b8;
         vertical-align: top;
     }
@@ -287,15 +301,24 @@
     .official-footer-note {
         margin-top: auto;
         padding-top: 4px;
-        font-size: 7.3pt;
-        color: #334155;
+        font-size: 7.4pt;
+        color: #1f2937;
+    }
+
+    .official-privacy-line {
+        text-align: left;
     }
 
     .official-footer-meta {
         display: flex;
         justify-content: space-between;
-        font-size: 6.6pt;
-        color: #64748b;
+        font-size: 6.9pt;
+        color: #334155;
         margin-top: 2px;
+    }
+
+    .official-footer-meta.official-footer-right {
+        justify-content: flex-end;
+        text-align: right;
     }
 }
