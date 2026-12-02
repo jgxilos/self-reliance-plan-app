@@ -47,8 +47,7 @@ export class StorageService {
       }
       this.memoryFallback = serialized;
       return { success: true, savedAt: payload.updatedAt, mode: "memory" };
-    } catch (error) {
-      console.error("[StorageService] Failed to save plan:", error);
+    } catch {
       return { success: false, savedAt: payload.updatedAt, mode: "memory" };
     }
   }
@@ -65,8 +64,7 @@ export class StorageService {
 
       if (!raw) return null;
       return JSON.parse(raw);
-    } catch (error) {
-      console.error("[StorageService] Failed to parse saved plan:", error);
+    } catch {
       return null;
     }
   }
@@ -82,8 +80,7 @@ export class StorageService {
       }
       this.memoryFallback = null;
       return true;
-    } catch (error) {
-      console.error("[StorageService] Failed to clear plan:", error);
+    } catch {
       return false;
     }
   }
