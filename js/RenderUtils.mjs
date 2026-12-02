@@ -18,9 +18,6 @@ function setText(selector, text, root = document) {
   }
 }
 
-/**
- * Synchronizes member, date, unit, stake, household size, and specialist across views.
- */
 export function renderContextHeaders(context = {}) {
   const memberRaw = (context.memberName || "").trim();
   const displayMember = memberRaw || "Not entered";
@@ -57,18 +54,12 @@ export function renderContextHeaders(context = {}) {
   }
 }
 
-/**
- * Renders Step 1 needs diagnostic summary cards.
- */
 export function renderNeedsSummary(summary = {}) {
   setText("#s1-total-gap", summary.formattedGap || "$0.00");
   setText("#s1-imm-count", `${summary.immediateCount ?? 0} selected`);
   setText("#s1-lt-count", `${summary.longTermCount ?? 0} selected`);
 }
 
-/**
- * Renders Step 2 budget totals, net balance card, and sidebar balance readout.
- */
 export function renderBudgetSummary(budget = {}) {
   setText("#s2-total-income", budget.formattedIncome || "$0.00 USD");
   setText("#s2-total-expenses", budget.formattedExpenses || "$0.00 USD");
@@ -85,17 +76,11 @@ export function renderBudgetSummary(budget = {}) {
   }
 }
 
-/**
- * Renders Step 2 reducible expenses total.
- */
 export function renderReducibleExpensesTotal(totalAmount = 0) {
   const safe = Number.isFinite(Number(totalAmount)) && Number(totalAmount) > 0 ? Number(totalAmount) : 0;
   setText("#s2-total-reduced", `${formatCurrency(safe)} USD`);
 }
 
-/**
- * Renders Step 3 resource summary lines.
- */
 export function renderResourcesSummary(summary = {}) {
   setText(
     "#s3-summary-text",
@@ -107,11 +92,6 @@ export function renderResourcesSummary(summary = {}) {
   );
 }
 
-/**
- * Renders structured resource catalog suggestions for a given wizard step (e.g. Step 3 or Step 4).
- * @param {number} stepNumber
- * @param {Array<Record<string, unknown>>} items
- */
 export function renderStepResourceCatalog(stepNumber, items = []) {
   const container = queryOne(`#s${stepNumber}-resource-catalog`);
   if (!container) return;
@@ -166,9 +146,6 @@ export function renderStepResourceCatalog(stepNumber, items = []) {
   container.appendChild(grid);
 }
 
-/**
- * Renders Step 6 Executive Summary cards and sidebar file status.
- */
 export function renderExecutiveSummary(execData = {}) {
   const budget = execData.budget || {};
   const goalTitle = (execData.goalTitle || "").trim() || "Goal not yet specified";
@@ -201,9 +178,6 @@ export function renderExecutiveSummary(execData = {}) {
   setText("#file-service-val", hours > 0 ? `${hours} hrs / mo` : "Pending");
 }
 
-/**
- * Creates a table row element for household members (Step 0).
- */
 export function createHouseholdRowElement() {
   const tr = document.createElement("tr");
   tr.innerHTML = `
@@ -216,9 +190,6 @@ export function createHouseholdRowElement() {
   return tr;
 }
 
-/**
- * Creates a custom monthly expense row element (Step 2).
- */
 export function createCustomExpenseRowElement() {
   const row = document.createElement("div");
   row.className = "custom-exp-row";
@@ -233,9 +204,6 @@ export function createCustomExpenseRowElement() {
   return row;
 }
 
-/**
- * Creates a reducible/eliminable expense row element (Step 2 - Block 3).
- */
 export function createReducibleExpenseRowElement() {
   const row = document.createElement("div");
   row.className = "red-exp-row";
@@ -250,9 +218,6 @@ export function createReducibleExpenseRowElement() {
   return row;
 }
 
-/**
- * Creates a table row element for skills/trades (Step 3).
- */
 export function createSkillRowElement() {
   const tr = document.createElement("tr");
   tr.innerHTML = `
@@ -264,9 +229,6 @@ export function createSkillRowElement() {
   return tr;
 }
 
-/**
- * Creates a table row element for action plan items (Step 4).
- */
 export function createActionRowElement() {
   const tr = document.createElement("tr");
   tr.innerHTML = `
@@ -286,9 +248,6 @@ export function createActionRowElement() {
   return tr;
 }
 
-/**
- * Populates the 2-page official Self-Reliance Plan print template from current form inputs.
- */
 export function populateOfficialPrintForm() {
   const getVal = (sel) => (queryOne(sel)?.value || "").trim();
   const getNum = (sel) => {
@@ -296,12 +255,10 @@ export function populateOfficialPrintForm() {
     return Number.isFinite(raw) && raw > 0 ? raw : 0;
   };
 
-  // Member Name (Page 1 & Page 2)
   const memberName = getVal("#s0-fullname");
   setText("#print-member-name", memberName);
   setText("#print-member-name-p2", memberName);
 
-  // Step 1: Needs
   const immChips = queryAll(".imm-chip:checked")
     .map((cb) => cb.parentElement?.textContent.trim())
     .filter(Boolean);
@@ -320,7 +277,6 @@ export function populateOfficialPrintForm() {
   }
   setText("#print-step1-needs", step1Lines.join("\n\n"));
 
-  // Step 2: Income
   const incFamily = getNum("#inc-wages");
   const incOther = getNum("#inc-other");
   const incGov = getNum("#inc-aid");
@@ -331,7 +287,6 @@ export function populateOfficialPrintForm() {
   setText("#print-inc-gov", formatCurrency(incGov));
   setText("#print-inc-total", formatCurrency(incTotal));
 
-  // Step 2: Base Expenses
   const expTithes = getNum("#exp-tithes");
   const expFood = getNum("#exp-food");
   const expHousing = getNum("#exp-housing");
@@ -353,7 +308,6 @@ export function populateOfficialPrintForm() {
   setText("#print-exp-clothing", formatCurrency(expClothing));
   setText("#print-exp-utilities", formatCurrency(expUtilities));
 
-  // Custom expenses -> up to 4 "Other (specify)" rows
   const customRows = queryAll(".custom-exp-row");
   let customSum = 0;
   for (let i = 0; i < 4; i += 1) {
@@ -385,7 +339,6 @@ export function populateOfficialPrintForm() {
     expClothing;
   setText("#print-exp-total", formatCurrency(baseSum + customSum));
 
-  // Reducible expenses rows -> up to 3 lines + total
   const redRows = queryAll(".red-exp-row");
   let reducibleTotal = 0;
 
@@ -407,13 +360,11 @@ export function populateOfficialPrintForm() {
     }
   }
 
-  // Also include any extra rows beyond the first 3 in total
   for (let i = 3; i < redRows.length; i += 1) {
     const amt = Number.parseFloat(queryOne(".red-exp-amount", redRows[i])?.value) || 0;
     if (amt > 0) reducibleTotal += amt;
   }
 
-  // Fallback if legacy textarea #s2-adjustments has text and there are no structured rows
   if (redRows.length === 0) {
     const reducibleNote = getVal("#s2-adjustments");
     if (reducibleNote) {
@@ -453,7 +404,9 @@ export function populateOfficialPrintForm() {
   setText("#print-step3-community", communityList.join(", "));
 
   // Step 4: Action Table (6 rows)
-  const goalGoal = getVal("#s4-p1-goal");
+  // Col 0: Resources and skills needed to become self-reliant -> task
+  // Col 1: Steps to take -> owner / steps
+  // Col 2: By when -> date
   const actionRows = queryAll("#s4-actions-tbody tr");
   const printTbody = queryOne("#print-step4-tbody");
   if (printTbody) {
@@ -465,15 +418,39 @@ export function populateOfficialPrintForm() {
       const owner = srcRow ? queryOne(".act-owner", srcRow)?.value.trim() : "";
       const date = srcRow ? queryOne(".act-date", srcRow)?.value.trim() : "";
 
-      if (cells[0]) cells[0].textContent = idx === 0 && goalGoal ? goalGoal : owner;
-      if (cells[1]) cells[1].textContent = task;
+      if (cells[0]) cells[0].textContent = task;
+      if (cells[1]) cells[1].textContent = owner;
       if (cells[2]) cells[2].textContent = date;
     });
   }
 
-  // Step 5: Work or Service
-  setText("#print-step5-ideas", getVal("#s5-pre-notes"));
-  setText("#print-step5-assignment", getVal("#s5-agreed-desc"));
+  // Step 5: Ideas to share with the bishop or branch president (checked options + personal notes)
+  const selectedServiceIdeas = queryAll(".srv-check:checked")
+    .map((cb) => {
+      const title = cb.closest("label")?.querySelector("strong")?.textContent?.trim();
+      return title || cb.value?.trim() || "";
+    })
+    .filter(Boolean);
+  const preNotes = getVal("#s5-pre-notes");
+  const combinedIdeas = [
+    selectedServiceIdeas.length ? `Selected options: ${selectedServiceIdeas.join("; ")}` : "",
+    preNotes
+  ]
+    .filter(Boolean)
+    .join("\n");
+  setText("#print-step5-ideas", combinedIdeas);
+
+  // Step 5: Agreed work or service assignment (description + hours + start date + coordinator)
+  const agreedDesc = getVal("#s5-agreed-desc");
+  const agreedHours = getNum("#s5-hours");
+  const agreedStart = getVal("#s5-start");
+  const coordinator = getVal("#s5-coordinator");
+  const assignmentParts = [];
+  if (agreedDesc) assignmentParts.push(agreedDesc);
+  if (agreedHours > 0) assignmentParts.push(`${agreedHours} hours per month`);
+  if (agreedStart) assignmentParts.push(`Starts ${agreedStart}`);
+  if (coordinator) assignmentParts.push(`Service Coordinator / Leader: ${coordinator}`);
+  setText("#print-step5-assignment", assignmentParts.join(" · "));
 
   // Commitment & Dates
   setText("#print-member-sign", getVal("#s6-sig-member") || memberName);
